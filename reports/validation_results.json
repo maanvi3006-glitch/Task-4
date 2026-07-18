@@ -1,0 +1,54 @@
+[
+  {
+    "check": "total_revenue reconciliation",
+    "via_sql_metric": 1575908.4,
+    "via_independent_pandas_path": 1575908.4,
+    "match": "True"
+  },
+  {
+    "check": "total_users reconciliation (dedup check)",
+    "via_sql_metric": "6713",
+    "via_independent_distinct_count": 6713,
+    "match": "True"
+  },
+  {
+    "check": "funnel monotonicity",
+    "issues": [
+      "Stage 'Job Search (session w/ >1 page)' (6633) exceeds prior stage 'Profile Completion' (3734) \u2014 expected if the stage is measured over a broader population (see funnel definition notes)."
+    ],
+    "clean": false
+  },
+  {
+    "check": "detector validation vs ground truth",
+    "skipped": false,
+    "results": [
+      {
+        "incident_id": "INC-1",
+        "type": "traffic_quality_drop",
+        "window": [
+          "2026-04-06",
+          "2026-04-15"
+        ],
+        "detected": true
+      },
+      {
+        "incident_id": "INC-2",
+        "type": "funnel_conversion_drop",
+        "window": [
+          "2026-04-21",
+          "2026-05-11"
+        ],
+        "detected": true
+      },
+      {
+        "incident_id": "INC-3",
+        "type": "payment_failure_spike",
+        "window": [
+          "2026-03-02",
+          "2026-03-09"
+        ],
+        "detected": false
+      }
+    ]
+  }
+]
